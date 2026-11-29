@@ -115,3 +115,4 @@ Tailors can also *decline* a request. Customers can *cancel* while it is Request
 - The interface keeps the original v1 look on every screen: Cormorant Garamond and Playfair Display, frosted cream cards, gold-gradient buttons and the dark pinstriped welcome banner. Fonts are self-hosted.
 - Blocking is checked on every request, not just at login, so a blocked user is signed out immediately. A blocked tailor is hidden from search.
 # atelier
+# atelier
