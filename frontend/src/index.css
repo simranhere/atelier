@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* ── The Atelier design tokens (from the original v1 look) ── */
+@theme {
+  --color-muslin: #F5EDD8;   /* page */
+  --color-ivory: #FFFCF5;    /* cards */
+  --color-linen: #E8D5B0;    /* borders */
+  --color-espresso: #2A1F0E; /* darkest brown */
+  --color-ink: #2A2A2A;      /* body text */
+  --color-walnut: #4A3B2A;
+  --color-umber: #6B5B3E;    /* muted text */
+  --color-taupe: #8B7355;
+  --color-gold: #A8843C;
+  --color-brass: #C6A75E;
+  --color-sage: #5E8C6A;
+  --color-sindoor: #A33A2B;
+  --color-indigo: #3D6FB0;
+
+  --font-script: "Great Vibes", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Cormorant Garamond", Georgia, serif;
+
+  /* Cormorant runs small — lift the whole text scale so it reads comfortably */
+  --text-xs: 0.84rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.98rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.12rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.4rem;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--color-muslin);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.12rem;
+    line-height: 1.55;
+    font-variant-numeric: lining-nums;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; color: var(--color-ink); }
+  ::selection { background: var(--color-brass); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 8px; }
+  input, select, textarea, button { font: inherit; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-muslin); }
+  ::-webkit-scrollbar-thumb { background: var(--color-brass); border-radius: 3px; }
+}
+
+@layer components {
+/* Soft glow behind every page (replaces the flat fill) */
+.weave {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(198,167,94,.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(198,167,94,.14), transparent 60%),
+    var(--color-muslin);
+}
+
+/* Frosted cream card */
+.glass {
+  background: rgba(255,252,245,.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(198,167,94,.28);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -30px rgba(107,76,42,.45);
+}
+.lift { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(168,132,60,.18); border-color: rgba(198,167,94,.6); }
+
+.gold-grad { background: linear-gradient(135deg, #C6A75E, #A8843C); }
+.gold-text { background: linear-gradient(135deg, #C6A75E, #8B6A2C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.divider { height: 1px; background: linear-gradient(to right, transparent, rgba(198,167,94,.45), transparent); }
+
+/* The dark brown hero banner with fine gold diagonal pinstripes */
+.hero-banner { position: relative; overflow: hidden; background: linear-gradient(120deg, #2A1F0E 0%, #4A3520 60%, #6B4C2A 100%); }
+.hero-banner::before {
+  content: ""; position: absolute; inset: 0; opacity: .1; pointer-events: none;
+  background-image: repeating-linear-gradient(45deg, #C6A75E 0, #C6A75E 1px, transparent 0, transparent 50%);
+  background-size: 12px 12px;
+}
+.hero-banner > * { position: relative; }
+.stat-tile { background: rgba(198,167,94,.15); border: 1px solid rgba(198,167,94,.28); border-radius: 14px; }
+
+/* Tape-measure tick band — the brand's signature for order progress */
+.tape {
+  background-color: #E9C46A;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(42,31,14,.85) 0 1.5px, transparent 1.5px 48px),
+    repeating-linear-gradient(90deg, rgba(42,31,14,.55) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(42,31,14,.35) 0 1px, transparent 1px 6px);
+  background-size: 100% 60%, 100% 42%, 100% 26%;
+  background-repeat: repeat-x;
+}
+
+.seam { position: relative; }
+.seam::after { content: ""; position: absolute; inset: 7px; border-radius: inherit; border: 1px dashed rgba(198,167,94,.55); pointer-events: none; }
+
+.field {
+  width: 100%; border-radius: 12px; background: #FBF6EA; border: 1px solid #D6C7A8;
+  padding: .7rem .95rem; color: var(--color-ink); font-size: 1.05rem; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.field::placeholder { color: #A6977C; }
+.field:focus { outline: none; background: #fff; border-color: var(--color-brass); box-shadow: 0 0 0 3px rgba(198,167,94,.22); }
+.field[aria-invalid="true"] { border-color: var(--color-sindoor); }
+
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-brass); border-radius: 3px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .lift:hover { transform: none; }
+}
