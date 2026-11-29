@@ -2,7 +2,7 @@
 
 **A marketplace for India's neighbourhood tailors: verified, reviewed and bookable in minutes.**
 
-Built by Kushad Pathania (B.Tech ECE, Thapar Institute of Engineering & Technology) as a MERN-stack startup prototype for the Innovation & Entrepreneurship showcase.
+Built by Prabhsimran Singh (B.Tech ECE, Thapar Institute of Engineering & Technology) as a MERN-stack startup prototype for the Innovation & Entrepreneurship showcase.
 
 ![Landing page](docs/screenshots/landing.png)
 
